@@ -39,6 +39,19 @@ Preserver mode runs; exact integer fill math):
 - slice bars 240–479 (240 bars): **22 fills, PnL −$1.3798, max DD 0.415%** ✓ (>= 20 fills, PnL > −$6)
 - slice bars 720–959 (240 bars): **22 fills, PnL −$1.5949, max DD 0.199%** ✓ (>= 20 fills, PnL > −$6)
 
+## Revision (2026-12-01, readability/defensive only — no behaviour change)
+- Extracted named constants in main.py: `DEV_WINDOW_BARS` (1440),
+  `TRANCHE_STEP` (0.75), `PACER_MAX_DROP` (0.0015), replacing inline
+  literals at their use sites.
+- Defensive guard in `sell_value`: if there is no usable last close
+  (empty history or non-positive price), fall back to `sell_all`
+  instead of dividing by it. Unreachable in normal harness flow
+  (a close is always recorded before any sell is sized).
+- Re-grade after the revision (kit CLI, driver process, both the
+  committed tree and `--worktree`): net PnL **+$145.978517 USDC**,
+  **190 trades**, **0 rejected**, max drawdown 0.2648% — byte-for-byte
+  identical to the pre-revision grade; L1 regrade reproduced.
+
 ## Files
 - main.py — the bot (only file the harness runs)
 - README.md, LICENSE (MIT), BUILD-LOG.md, .makefun/owner.json (wallet w7)
